@@ -1,4 +1,4 @@
-const CACHE="dramawave-kenya-v2";
+const CACHE="dramawave-kenya-v3";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{

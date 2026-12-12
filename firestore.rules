@@ -7,7 +7,7 @@ service cloud.firestore {
       allow read: if true;
       allow create, update, delete: if request.auth != null
         && request.auth.token.email == "waiganjoinfinix@gmail.com"
-        && request.auth.token.email_verified == true;
+;
     }
 
     // No other Firestore documents are accessible from the client.

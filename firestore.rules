@@ -1,12 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Public visitors can read the shared catalogue.
+    // Only the verified DramaWave administrator can change it.
     match /catalogue/public {
       allow read: if true;
       allow create, update, delete: if request.auth != null
-        && request.auth.token.email == "waiganjonjoroge14@gmail.com"
-;
+        && request.auth.token.email == "waiganjoinfinix@gmail.com"
+        && request.auth.token.email_verified == true;
     }
+
+    // No other Firestore documents are accessible from the client.
     match /{document=**} {
       allow read, write: if false;
     }

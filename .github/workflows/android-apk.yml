@@ -14,7 +14,7 @@ on:
       - "public/**"
       - ".github/workflows/android-apk.yml"
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,3 +49,15 @@ jobs:
           name: dramawave-kenya-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish installable test APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: DramaWave Kenya Android test build
+          body: |
+            Debug APK for testing. This is not a Play Store release.
+            Install only if you trust this app. Android may ask you to allow installation from your browser.
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk

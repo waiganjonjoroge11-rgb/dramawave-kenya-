@@ -1,0 +1,18 @@
+{
+  "name": "DramaWave Kenya",
+  "short_name": "DramaWave",
+  "description": "Discover dramas and stories.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d1d",
+  "theme_color": "#100d1d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

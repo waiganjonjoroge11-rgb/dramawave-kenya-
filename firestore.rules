@@ -5,7 +5,7 @@ service cloud.firestore {
       allow read: if true;
       allow create, update, delete: if request.auth != null
         && request.auth.token.email == "waiganjonjoroge14@gmail.com"
-        && request.auth.token.email_verified == true;
+;
     }
     match /{document=**} {
       allow read, write: if false;

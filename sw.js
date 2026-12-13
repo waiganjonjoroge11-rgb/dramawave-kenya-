@@ -1,4 +1,4 @@
-const CACHE="dramawave-kenya-v4";
+const CACHE="dramawave-kenya-v5";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
@@ -18,7 +18,6 @@ self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET")return;
   event.respondWith((async()=>{
     const cached=await caches.match(event.request);
-    if(cached)return cached;
     try{
       const response=await fetch(event.request);
       if(response.ok && new URL(event.request.url).origin===self.location.origin){
@@ -27,6 +26,7 @@ self.addEventListener("fetch",event=>{
       }
       return response;
     }catch(error){
+      if(cached)return cached;
       return (await caches.match("./index.html")) || Response.error();
     }
   })());
